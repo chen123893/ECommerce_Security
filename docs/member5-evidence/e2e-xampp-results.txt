@@ -1,0 +1,33 @@
+Run on 2026-11-26 06:00 on LAPTOP-9CED7SAV: XAMPP 8.2.12 (PHP 8.2.12, Apache over HTTPS 8443, MariaDB 10.4.32), repo commit e196967
+PASS M5-01 customer login recorded | ['login_success', 'success', '1', 'Client', 'a***@example.com', '127.0.0.1', '/E-Commerce-Management-System/actions/auth/login.php', '{"portal":"customer"}']
+PASS M5-01b admin login recorded | ['login_success', 'success', '6', 'Admin', 'a***@shopease.com', '127.0.0.1', '/E-Commerce-Management-System/admin/login.php', '{"portal":"admin"}']
+PASS M5-02 failed login recorded | ['login_failure', 'failure', 'NULL', 'NULL', 'o***@example.com', '127.0.0.1', '/E-Commerce-Management-System/actions/auth/login.php', '{"portal":"customer"}']
+PASS M5-03 customer on admin page redirected and recorded | 302 ['access_denied', 'denied', 'NULL', 'NULL', 'NULL', '127.0.0.1', '/E-Commerce-Management-System/admin/pages/users/index.php', '{"reason":"admin_area_not_signed_in"}']
+PASS M5-05a Staff denied with 403 and recorded | 403 ['access_denied', 'denied', '7', 'Staff', 'NULL', '127.0.0.1', '/E-Commerce-Management-System/admin/pages/security/dashboard.php', '{"reason":"administrator_role_required"}']
+PASS M5-05b guest redirected to admin sign-in | 302
+PASS M5-04 admin dashboard 200 and shows events | 200
+PASS DASH-PRIV dashboard hides full emails and the last IP part | 
+PASS LOG-XFF audit log stores the real address, not the forged header | audit ip=127.0.0.1; rate-limit table ip=203.0.113.77 (Member 1 code trusts the header)
+PASS RULE-1a no alert after 4 failures | 0
+PASS M5-06a alert raised on the 5th failure | [['18', 'open', '5', 'y***@example.com']]
+PASS DEDUP-1 three more attempts: still one alert, count 8 | [['1', '8']]
+PASS DEDUP-1b attempts during the lockout recorded as blocked | 3
+PASS DEDUP-1c one detection event only | 1
+PASS M5-06b warning shown on the dashboard | 
+PASS ACK-2 acknowledge without CSRF token refused (403) and recorded | 403
+PASS ACK-1 acknowledge clears the alert and records who did it | [['acknowledged', 'NULL', '6']] ['alert_acknowledged', 'success', '6', 'Admin', 'NULL', '127.0.0.1', '/E-Commerce-Management-System/admin/pages/security/dashboard.php', '']
+PASS DEDUP-2 one failure after acknowledgement does not open a new alert | 0
+PASS RULE-2 IP rule: one open alert for this address, count at or above 10 | [['open', '21', '10']]
+PASS RULE-3 five denied requests by Staff raise a medium alert | [['5', 'User #7']]
+PASS M5-08a event type filter shows only Login failed | {'Login failed'}
+PASS M5-08b outcome filter shows only Denied | {'Denied'}
+PASS M5-08c date filter from tomorrow returns nothing | 2026-11-27
+PASS M5-08d invalid filter values ignored, no SQL error | 200
+PASS M5-07 no passwords, session IDs or CSRF tokens stored | searched 17 values in 9199 chars; leaks=[]
+PASS PRIV-COL no column for email, password or token | id,created_at,event_type,category,outcome,actor_user_id,actor_role,identifier_hash,identifier_masked,ip_address,http_method,request_path,target_type,target_id,context
+PASS PRIV-PAGE privacy notice loads and states 90 days | 200
+PASS GUIDE account security page loads | 200
+PASS FOOTER links both pages | 
+PASS LOG-LOGOUT admin logout recorded | ['logout', 'success', '6', 'Admin', 'NULL', '127.0.0.1', '/E-Commerce-Management-System/admin/logout.php', '{"portal":"admin"}']
+
+TOTAL 30 checks, 30 passed, 0 failed: []

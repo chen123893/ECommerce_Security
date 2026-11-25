@@ -91,7 +91,9 @@ To repeat M5-06 for the same account, run `DELETE FROM login_attempts;` to clear
 
 ## Verified results
 
-Tests ran on 9 November 2026 in Docker with PHP 8.2 on Apache over HTTPS and MariaDB 10.11, using a disposable database. They have not been run on XAMPP or MAMP. Raw output is in `docs/member5-evidence/`.
+Tests ran on 9 November 2026 in Docker with PHP 8.2 on Apache over HTTPS and MariaDB 10.11, using a disposable database. Raw output is in `docs/member5-evidence/`.
+
+On 26 November 2026 the main checks ran again on Windows with XAMPP 8.2.12 (PHP 8.2.12, Apache over HTTPS on port 8443, MariaDB 10.4.32) at commit `e196967`, set up as the user manual describes. 30 of 30 passed (`e2e-xampp-results.txt`), and the demo steps were clicked through in Chrome. The run also showed that a forged `X-Forwarded-For` header is stored by the rate limiter's `login_attempts` table (Member 1 code) but not by the audit log.
 
 Before the change, on commit `d5e7e7a` (`baseline-results.txt`): no audit or alert table existed, 3 failed login rows fell to 0 after a successful login, a customer opening an admin page left no record, and the dashboard, privacy and guidance URLs returned 404.
 
